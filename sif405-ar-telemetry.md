@@ -46,7 +46,7 @@ My role evolved intentionally alongside the project's maturity:
   * *Solution:* Configured an inbound Windows Firewall rule allowing TCP port 1880, switched the lab network profile to Private, verified the host IP via `ipconfig`, and confirmed reachability from a secondary device on the network (`G3-30`–`G3-32`).
 
 <!-- [INSERT IMAGE: Screenshot of Jira Scrum board/epics or Sprint 1 network/Unity editor verification] -->
-![Sprint 1 Evidence1](assets/images/sprint1-evidence1.png)
+![Sprint 1 Evidence1](assets/images/sprint1-evidence1.png)  
 *Figure 2a: Sprint 1 Jira structure.*
 
 ![Sprint 1 Evidence2](assets/images/sprint1-evidence2.png)  
@@ -63,9 +63,12 @@ My role evolved intentionally alongside the project's maturity:
   * *Challenge:* Collaborating on large Unity project files in GitHub and keeping repository documentation structured created friction during handoffs between the data pipeline and XR app.
   * *Solution:* Held alignment sessions with teammates to walk through variable extraction and data formatting end-to-end, ensuring the live JSON structure matched what Unity expected on the Quest.
 
-<!-- [INSERT IMAGE: Screenshot of Node-RED PLC-to-InfluxDB flow + InfluxDB Data Explorer showing live SIF-405 variables] -->
-![Sprint 2 Evidence](assets/images/sprint2-evidence.png)
-*Figure 3: Node-RED PLC pipeline writing live SIF-405 telemetry to InfluxDB (`G3-58`, `G3-67`, `G3-68`).*
+
+![Sprint 2 Evidence1](assets/images/sprint2-evidence1.png)  
+*Figure 3a: Node-RED PLC pipeline writing live SIF-405 telemetry to InfluxDB (`G3-58`, `G3-67`, `G3-68`).*
+
+![Sprint 2 Evidence2](assets/images/sprint2-evidence2.png)  
+*Figure 3b: InfluxDB Data Explorer showing written data.*
 
 ---
 
@@ -79,8 +82,11 @@ My role evolved intentionally alongside the project's maturity:
   * *Solution:* Standardized the `/history?minutes=X` API contract with Fernando (Unity `StationApiClient.RequestHistory(minutes)`) and Elyas (AR dashboard UI), allowing all three layers to integrate cleanly in parallel, and documented token/IP reconfiguration steps for Sprint 4.
 
 <!-- [INSERT IMAGE: Screenshot of Sprint 3 Node-RED /history flow and/or QR anchoring script in Unity] -->
-![Sprint 3 Evidence](assets/images/sprint3-evidence.png)
-*Figure 4: Dynamic `/history` Node-RED flow (`G3-86`) and stretch-goal implementation (`G3-90`).*
+![Sprint 3 Evidence1](assets/images/sprint3-evidence1.png)
+*Figure 4a: Dynamic `/history` Node-RED flow (`G3-86`)*
+
+![Sprint 3 Evidence2](assets/images/sprint3-evidence2.png)
+*Figure 4b: QR Anchoring as stretch-goal implementation (`G3-90`).*
 
 ---
 
