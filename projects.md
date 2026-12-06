@@ -1,7 +1,7 @@
 ---
 title: Projects
 layout: landing
-description: 'Selected work in Industrial Analytics, Digital Twins, and Data Engineering'
+description: 'Selected work in Industrial Analytics, Augmented Reality, and Data Engineering'
 image: assets/images/projects-banner.jpg
 nav-menu: true
 ---
@@ -15,25 +15,25 @@ nav-menu: true
 		<header class="major">
 			<h2>Featured Projects</h2>
 		</header>
-		<p>A growing collection of applied engineering and analytics projects—from real-time Mixed Reality digital twins to data warehousing and operational optimization.</p>
+		<p>A growing collection of applied engineering and analytics projects—from real-time Augmented Reality industrial monitoring to data warehousing and operational optimization.</p>
 	</div>
 </section>
 
 <!-- Two -->
 <section id="two" class="spotlights">
 	<section>
-		<a href="xr-digital-twin.html" class="image">
-			<img src="assets/images/xr-thumbnail.jpg" alt="SIF-405 Mixed Reality Digital Twin" data-position="center center" />
+		<a href="sif405-ar-telemetry.html" class="image">
+			<img src="assets/images/xr-thumbnail.jpg" alt="Live Industrial Telemetry in Augmented Reality (SIF-405)" data-position="center center" />
 		</a>
 		<div class="content">
 			<div class="inner">
 				<header class="major">
-					<h3>SIF-405 Mixed Reality Digital Twin (In Progress)</h3>
+					<h3>Live Industrial Telemetry in Augmented Reality (SIF-405)</h3>
 				</header>
-				<p><strong>Status:</strong> Active — Sprints 1–3 Complete (IPP 1)<br />
-				A data-driven Mixed Reality digital twin for the SIF-405 capping station, streaming live PLC (OPC UA) and SMC API telemetry through Node-RED and InfluxDB into a standalone Meta Quest dashboard.</p>
+				<p><strong>Status:</strong> In Progress — Sprints 1–3 Complete (IPP 1)<br />
+				An Augmented Reality monitoring application for the SIF-405 capping station, streaming live PLC (OPC UA) and SMC API telemetry through Node-RED and InfluxDB into a standalone Meta Quest dashboard.</p>
 				<ul class="actions">
-					<li><a href="xr-digital-twin.html" class="button">View Case Study &amp; Portfolio</a></li>
+					<li><a href="sif405-ar-telemetry.html" class="button">View Case Study &amp; Portfolio</a></li>
 				</ul>
 			</div>
 		</div>
