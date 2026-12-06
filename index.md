@@ -1,11 +1,11 @@
 ---
 layout: home
 title: Home
-landing-title: 'Hi, my name is Juan Manuel'
+landing-title: 'Juan Manuel Carrasco Arandia'
 description: null
 image: null
 author: null
-show_tile: true
+show_tile: false
 ---
 
-Long text in the index file. Nullam et orci eu lorem consequat tincidunt vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus pharetra. Pellentesque condimentum sem. In efficitur ligula tate urna. Maecenas laoreet massa vel lacinia pellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus amet pharetra et feugiat tempus.
+Industrial Analytics MSc student, Data & Business Intelligence specialist, and Systems Engineering lecturer. I design data pipelines, analytical dashboards, and industrial digital twins that bridge raw operational data with human decision-making.
