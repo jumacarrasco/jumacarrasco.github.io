@@ -17,10 +17,9 @@ In collaboration with a three-person Scrum team (Juan Manuel Carrasco Arandia, E
 | **Role & Focus** | Data Pipeline & Project/Delivery (Scrum Master in Sprint 1), with cross-layer XR App contributions |
 | **Core Stack** | Node-RED, InfluxDB v2 (Flux), OPC UA, SMC API, Unity (C#), Meta Quest, Jira, GitHub |
 | **Current Scope** | Sprints 1–3 Complete (27 Oct – 7 Dec 2026); Sprint 4 In Planning |
-| **Sprint Demos** | [Sprint 1 Demo](https://youtu.be/ENkEVmrlUig) · [Sprint 2 Demo](https://www.youtube.com/watch?v=S_WR_V6tJ1U) *(verify URL)* · [Sprint 3 Demo](https://www.youtube.com/watch?v=qZhd7-mhbNw) |
+| **Sprint Demos** | [Sprint 1 Demo](https://youtu.be/ENkEVmrlUig) · [Sprint 2 Demo](https://www.youtube.com/watch?v=S_WR_V6tJ1U) · [Sprint 3 Demo](https://www.youtube.com/watch?v=qZhd7-mhbNw) |
 
-<!-- [INSERT IMAGE: System Architecture Diagram showing SIF-405 PLC/SMC API -> Node-RED -> InfluxDB v2 -> /live & /history JSON API -> Meta Quest Unity App] -->
-![System Architecture](assets/images/xr-architecture.png)
+![System Architecture](assets/images/xr-architecture.webp)
 *Figure 1: End-to-end telemetry architecture connecting the SIF-405 station to the Meta Quest headset.*
 
 ---
