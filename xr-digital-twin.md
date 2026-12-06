@@ -1,0 +1,163 @@
+---
+layout: post
+title: 'SIF-405 Mixed Reality Digital Twin'
+description: 'Individual Project Portfolio 1 (Sprints 1–3) — Ongoing Industrial XR Project'
+image: assets/images/xr-banner.jpg
+nav-menu: true
+---
+
+> **Project Status:** **In Progress** — Documenting **Sprints 1–3** (Individual Project Portfolio 1). Sprint 4 delivery, physical lab validation, usability testing, and peer-feedback responses will extend this page in **IPP 2**.
+
+## Project Overview
+
+In collaboration with a three-person Scrum team (Juan Manuel Carrasco Arandia, Elyas Torgul, and Fernando Brenes), we are building a data-driven Mixed Reality digital twin for the **SIF-405 industrial capping station**. The system extracts live machine variables from the station's PLC (via OPC UA) and SMC API, orchestrates and stores time-series telemetry in **InfluxDB v2** using **Node-RED**, and serves real-time and historical JSON endpoints to a standalone **Meta Quest** application built in **Unity**.
+
+| Attribute | Details |
+| :--- | :--- |
+| **Role & Focus** | Data Pipeline & Project/Delivery (Scrum Master in Sprint 1), with cross-layer XR App contributions |
+| **Core Stack** | Node-RED, InfluxDB v2 (Flux), OPC UA, SMC API, Unity (C#), Meta Quest, Jira, GitHub |
+| **Current Scope** | Sprints 1–3 Complete (27 Oct – 7 Dec 2026); Sprint 4 In Planning |
+| **Sprint Demos** | [Sprint 1 Demo](https://youtu.be/ENkEVmrlUig) · [Sprint 2 Demo](https://www.youtube.com/watch?v=S_WR_V6tJ1U) *(verify URL)* · [Sprint 3 Demo](https://www.youtube.com/watch?v=qZhd7-mhbNw) |
+
+<!-- [INSERT IMAGE: System Architecture Diagram showing SIF-405 PLC/SMC API -> Node-RED -> InfluxDB v2 -> /live & /history JSON API -> Meta Quest Unity App] -->
+![System Architecture](assets/images/xr-architecture.png)
+*Figure 1: End-to-end telemetry architecture connecting the SIF-405 station to the Meta Quest headset.*
+
+---
+
+## 1. Individual Contribution Tracking (Sprints 1–3)
+
+### Role Evolution Across Sprints
+My role evolved intentionally alongside the project's maturity:
+* **Sprint 1 (Foundation & Scrum Master):** Focused on project infrastructure, Agile setup in Jira, local full-stack environment configuration, and local network/firewall accessibility.
+* **Sprint 2 (Core Data Pipeline & Integration):** Shifted into backend data engineering—routing live PLC telemetry through Node-RED into InfluxDB and bridging the data layer to Unity.
+* **Sprint 3 (Dynamic API Architecture & Stretch-Goal Lead):** Designed the parameterized historical query API connecting InfluxDB to the Quest trend chart, and led the team's stretch-goal work (selectable time windows and QR spatial anchoring).
+
+---
+
+### Sprint 1 — End-to-End Thin Slice & Project Setup
+* **Jira Items:** `G3-51` (Jira workspace & Scrum Master setup), `G3-13` (`G3-14`, `G3-15`, `G3-16` — full toolchain setup), `G3-29` (`G3-30`, `G3-31`, `G3-32` — network access on port 1880), `G3-37` (`G3-38`, `G3-39`, `G3-40` — Unity starter app in editor)
+* **What I Delivered:**
+  * Created and configured the team's Scrum space in Jira with Epics (*Data Pipeline*, *XR App*, *Project & Delivery*), sprints, and reporting views (`G3-51`).
+  * Installed and verified the full local stack: Node.js, Node-RED (`node-red-contrib-opcua`, `node-red-contrib-influxdb`), InfluxDB v2 (org, bucket, API token), Prosys OPC UA Browser, and Unity with Android Build Support (`G3-13`–`G3-16`).
+  * Exposed Node-RED on TCP port 1880 over the lab network and validated the Unity starter scene locally in the editor (`G3-29`, `G3-37`).
+* **Challenge & Solution:**
+  * *Challenge:* External devices on the lab network initially could not reach the Node-RED mock endpoint (`GET /api/test`) hosted on the laptop.
+  * *Solution:* Configured an inbound Windows Firewall rule allowing TCP port 1880, switched the lab network profile to Private, verified the host IP via `ipconfig`, and confirmed reachability from a secondary device on the network (`G3-30`–`G3-32`).
+
+<!-- [INSERT IMAGE: Screenshot of Jira Scrum board/epics or Sprint 1 network/Unity editor verification] -->
+![Sprint 1 Evidence](assets/images/sprint1-evidence.png)
+*Figure 2: Sprint 1 Jira structure and verified local/network toolchain setup (`G3-51`, `G3-29`, `G3-37`).*
+
+---
+
+### Sprint 2 — Live PLC Pipeline & Database-to-Unity Bridge
+* **Jira Items:** `G3-58` (`G3-67`, `G3-68` — live data persistence in InfluxDB), cross-layer work on the PLC Node-RED pipeline and connecting InfluxDB/Node-RED data to Unity (`G3-72`, `G3-73`, `G3-74`)
+* **What I Delivered:**
+  * Built the PLC data ingestion pipeline in Node-RED and configured the InfluxDB v2 output node (organization, bucket, API token) to persist live machine variables (`G3-58`, `G3-67`, `G3-68`).
+  * Connected the live data pipeline to Unity via `UnityWebRequest` JSON fetching so real station telemetry rendered on the Meta Quest canvas (`G3-72`–`G3-74`).
+* **Challenge & Solution:**
+  * *Challenge:* Collaborating on large Unity project files in GitHub and keeping repository documentation structured created friction during handoffs between the data pipeline and XR app.
+  * *Solution:* Held alignment sessions with teammates to walk through variable extraction and data formatting end-to-end, ensuring the live JSON structure matched what Unity expected on the Quest.
+
+<!-- [INSERT IMAGE: Screenshot of Node-RED PLC-to-InfluxDB flow + InfluxDB Data Explorer showing live SIF-405 variables] -->
+![Sprint 2 Evidence](assets/images/sprint2-evidence.png)
+*Figure 3: Node-RED PLC pipeline writing live SIF-405 telemetry to InfluxDB (`G3-58`, `G3-67`, `G3-68`).*
+
+---
+
+### Sprint 3 — Dynamic Historical API & Stretch-Goal Leadership
+* **Jira Items:** `G3-86` (Dynamic `/history?minutes=X` Node-RED endpoint), `G3-90` (Lead stretch-goal selection and implementation: user-selected time windows & QR anchoring)
+* **What I Delivered:**
+  * Engineered the parameterized Node-RED `/history` endpoint so Unity can dynamically request variable time windows (`5`, `15`, or `30` minutes) from InfluxDB via Flux (`G3-86`).
+  * Led the stretch-goal track (`G3-90`): coordinated the selection and implementation of **user-selected historical time windows** (tested and working) and **QR code spatial anchoring** (`Sif405QrAnchor.cs`, implemented and queued for physical lab calibration in Sprint 4).
+* **Challenge & Solution:**
+  * *Challenge:* Integrating Node-RED flows developed independently across three laptops caused broken requests because endpoint names diverged across exports, and InfluxDB API tokens were stripped upon flow import.
+  * *Solution:* Standardized the `/history?minutes=X` API contract with Fernando (Unity `StationApiClient.RequestHistory(minutes)`) and Elyas (XR dashboard UI), allowing all three layers to integrate cleanly in parallel, and documented token/IP reconfiguration steps for Sprint 4.
+
+<!-- [INSERT IMAGE: Screenshot of Sprint 3 Node-RED /history flow and/or QR anchoring script in Unity] -->
+![Sprint 3 Evidence](assets/images/sprint3-evidence.png)
+*Figure 4: Dynamic `/history` Node-RED flow (`G3-86`) and stretch-goal implementation (`G3-90`).*
+
+---
+
+## 2. Technical Contribution Deep Dive: Dynamic Historical Telemetry Middleware (`G3-86`)
+
+### The Problem
+In Sprint 3, the XR dashboard moved beyond instantaneous values to display a **trend chart** directly inside the Meta Quest headset. Operators needed the flexibility to inspect machine behavior over different time horizons (**5, 15, or 30 minutes**) while standing at the SIF-405 station. The challenge was connecting the **Data Pipeline (InfluxDB v2)** to the **XR App (Unity C#)** without coupling the headset directly to database internals or duplicating backend logic.
+
+### What I Built & How It Works
+I implemented a parameterized HTTP middleware endpoint in Node-RED (`GET /history?minutes=X`) that acts as a clean contract between InfluxDB and Unity:
+
+1. **Query Parameter Extraction:** An HTTP-In node listens on `/history` and reads `msg.req.query.minutes` (defaulting safely if omitted).
+2. **Dynamic Flux Generation:** A Function node injects the requested window into a Flux `range(start: -Xm)` query targeting the SIF-405 InfluxDB bucket.
+3. **Payload Normalization:** The raw time-series records returned by InfluxDB are reshaped into a lightweight `HistoryResponse` JSON structure optimized for Unity's JSON parser and coroutine-based `StationApiClient.RequestHistory(minutes)`.
+
+```javascript
+// [REPLACE WITH YOUR EXACT NODE-RED FUNCTION NODE CODE FROM G3-86]
+const minutes = parseInt(msg.req.query.minutes, 10) || 30;
+
+msg.query = `
+from(bucket: "sif405")
+  |> range(start: -${minutes}m)
+  |> filter(fn: (r) => r._measurement == "station_telemetry")
+`;
+return msg;
+```
+
+### Alternatives Considered & Architectural Reasoning
+Before committing to a parameterized Node-RED endpoint, I evaluated three approaches:
+
+| Approach | Pros | Cons | Decision |
+| :--- | :--- | :--- | :--- |
+| **1. Direct InfluxDB queries from Unity** | Eliminates a middleware hop. | Exposes InfluxDB API tokens inside the Quest APK; requires complex Flux/CSV parsing in C#; tightly couples Unity to DB schema. | **Rejected** |
+| **2. Separate static endpoints (`/history5`, `/history15`, `/history30`)** | Simple to wire initially. | Duplicates Node-RED flows; adding any new time window requires backend redeployment and invites naming drift. | **Rejected** |
+| **3. Parameterized Node-RED endpoint (`GET /history?minutes=X`)** | Keeps DB credentials server-side; single maintainable flow; lets the XR UI add or adjust time windows without rewriting the backend. | Requires input validation and edge-case handling (planned for hardening in Sprint 4). | **Selected** |
+
+### Evidence & Cross-Layer Impact
+Because the API contract was cleanly decoupled, all three teammates worked in parallel during Sprint 3: I built the dynamic Flux endpoint (`G3-86`), Fernando wired the Unity coroutine client and trend chart (`G3-87`, `G3-92`), and Elyas designed the XR dashboard panels (`G3-85`, `G3-88`).
+
+<!-- [INSERT IMAGE: Side-by-side or stacked screenshots of (a) the Node-RED /history flow + Flux function node, (b) sample JSON output, and (c) the resulting 5/15/30-min trend chart in the Meta Quest] -->
+![Technical Deep Dive Evidence](assets/images/deep-dive-history-endpoint.png)
+*Figure 5: Parameterized `/history?minutes=X` flow, sample JSON response, and rendered trend chart in Unity.*
+
+---
+
+## 3. Self-Assessment & Sprint 4 Plan
+
+### What Went Well & Why
+* **Full-stack onboarding paid off later:** Having every team member set up the entire pipeline individually in Sprint 1 gave us a shared vocabulary across OPC UA, Node-RED, InfluxDB, and Unity. That shared foundation is why we could split by layer in Sprint 3 and still integrate smoothly—and jump across layers when needed.
+* **Real data early:** Getting live PLC and SMC API data flowing in Sprint 2 meant Sprint 3 visualizations were designed against real station behavior rather than static mocks.
+
+### What Was Difficult & Why
+* **Multi-laptop integration overhead:** Sharing Node-RED flows and Unity scenes across three machines cost more time than anticipated. Endpoint names drifted when merging flows, InfluxDB tokens did not survive export/import, and copied Unity folders carried lock files into Git.
+* **Balancing stability with stretch goals:** Taking on both the `/history` backend and stretch-goal coordination (QR anchoring) meant QR code implementation finished right at the end of Sprint 3, leaving physical lab calibration for Sprint 4.
+
+### Concrete Plan for Sprint 4 (Drawing on Sprint Reviews & Retrospectives)
+Our Sprint 4 plan directly addresses both the **teacher's review feedback** and the **integration bottlenecks** we uncovered in Sprints 1–3:
+
+1. **Incorporate Sprint 1 Review Feedback — KPI Gauges & Visualizations:**
+   * *Feedback received:* In Sprint 1, the teacher praised the end-to-end thin slice and suggested adding dedicated gauges and richer KPI visualizations.
+   * *Sprint 4 Action:* Enhance the XR dashboard visuals with clear KPI gauges alongside the existing feeder bars and trend charts during our final polish pass.
+2. **Incorporate Sprint 2 Review Feedback — Integrate Project 1 Tutorials:**
+   * *Feedback received:* In Sprint 2, the teacher commended the live pipeline and recommended integrating relevant tutorial components from Project 1 into this application.
+   * *Sprint 4 Action:* Review our Project 1 tutorial assets and integrate them into the station's operator assistance/refill workflow before final delivery.
+3. **Incorporate Sprint 3 Review Feedback *(Pending — Review Meeting: 7 Dec 2026)*:**
+   * *Sprint 4 Action:* Log tomorrow's Sprint 3 review feedback directly into the Sprint 4 backlog and document how we addressed it in IPP 2.
+4. **Eliminate Integration Friction & Harden the Data Pipeline (`G3-93`, `G3-99`–`G3-102`):**
+   * Maintain **one canonical exported Node-RED flow** with locked endpoint names and a concise setup README (token/IP instructions) in GitHub.
+   * Verify continuous recording of all 7 SIF-405 fields (`Feeder1Cap`, `Feeder2Cap`, `GoodUnits`, `TotalUnits`, `bAlarm`, `bBusy`, `IdleTime`) and add defensive handling for edge cases (empty buckets, missing/invalid `minutes` parameters) so Node-RED never crashes.
+5. **Physical Lab Validation, Resilience & External Usability Test (`G3-95`, `G3-96`, `G3-97`):**
+   * Run the first physical lab test of `Sif405QrAnchor.cs` on the SIF-405 station to tune `localOffset` and `localRotation` (`G3-108`, `G3-109`).
+   * Verify non-blocking server disconnect/reconnect recovery using `/debug/offline` and `/debug/online` (`G3-104`–`G3-107`).
+   * Conduct a structured 10-minute usability test with at least one tester outside our group using real recorded InfluxDB history (`G3-112`–`G3-115`).
+
+---
+
+## 4. Roadmap — Coming in IPP 2
+
+Because this portfolio documents an ongoing project, the following sections will be added in **IPP 2**:
+* **Sprint 3 Review Feedback & Sprint 4 Contribution Log:** Full traceability of Sprint 4 deliverables, KPI gauges, Project 1 tutorial integration, and physical QR anchoring calibration.
+* **Usability Testing Insights:** Findings from external user testing at the SIF-405 station and resulting UX refinements.
+* **Peer Review Feedback & Response:** Concrete improvements made to this portfolio based on peer reviews received between 7–14 Dec.
+* **Final Demo Video & Reflection:** Complete end-to-end showcase of the finished SIF-405 Mixed Reality Digital Twin.
