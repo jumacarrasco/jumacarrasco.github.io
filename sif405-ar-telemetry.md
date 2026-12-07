@@ -3,7 +3,8 @@ layout: post
 title: 'Live Industrial Telemetry in AR (SIF-405)'
 description: 'Individual Project Portfolio 1 (Sprints 1–3) — Ongoing Industrial AR Project'
 image: assets/images/xr-banner.jpg
-nav-menu: true
+nav-menu: false
+show_title: false
 ---
 
 > **Project Status:** **In Progress** — Documenting **Sprints 1–3** (Individual Project Portfolio 1). Sprint 4 delivery, physical lab validation, usability testing, and peer-feedback responses will extend this page for **IPP 2** submission.
