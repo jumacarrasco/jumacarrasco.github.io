@@ -45,7 +45,7 @@ My role evolved intentionally alongside the project's maturity:
   * *Challenge:* External devices on the lab network initially could not reach the Node-RED mock endpoint (`GET /api/test`) hosted on the laptop.
   * *Solution:* Configured an inbound Windows Firewall rule allowing TCP port 1880, switched the lab network profile to Private, verified the host IP via `ipconfig`, and confirmed reachability from a secondary device on the network (`G3-30`–`G3-32`).
 
-<!-- [INSERT IMAGE: Screenshot of Jira Scrum board/epics or Sprint 1 network/Unity editor verification] -->
+
 ![Sprint 1 Evidence1](assets/images/sprint1-evidence1.png)  
 *Figure 2a: Sprint 1 Jira structure.*
 
@@ -81,12 +81,12 @@ My role evolved intentionally alongside the project's maturity:
   * *Challenge:* Integrating Node-RED flows developed independently across three laptops caused broken requests because endpoint names diverged across exports, and InfluxDB API tokens were stripped upon flow import.
   * *Solution:* Standardized the `/history?minutes=X` API contract with Fernando (Unity `StationApiClient.RequestHistory(minutes)`) and Elyas (AR dashboard UI), allowing all three layers to integrate cleanly in parallel, and documented token/IP reconfiguration steps for Sprint 4.
 
-<!-- [INSERT IMAGE: Screenshot of Sprint 3 Node-RED /history flow and/or QR anchoring script in Unity] -->
-![Sprint 3 Evidence1](assets/images/sprint3-evidence1.png)
+
+![Sprint 3 Evidence1](assets/images/sprint3-evidence1.png)  
 *Figure 4a: Dynamic `/history` Node-RED flow (`G3-86`)*
 
-![Sprint 3 Evidence2](assets/images/sprint3-evidence2.png)
-*Figure 4b: QR Anchoring as stretch-goal implementation (`G3-90`).*
+![Sprint 3 Evidence2](assets/images/sprint3-evidence2.png)  
+*Figure 4b: Unity Inspector's QR Anchoring script as stretch-goal implementation (`G3-90`).*
 
 ---
 
@@ -103,14 +103,45 @@ I implemented a parameterized HTTP middleware endpoint in Node-RED (`GET /histor
 3. **Payload Normalization:** The raw time-series records returned by InfluxDB are reshaped into a lightweight `HistoryResponse` JSON structure optimized for Unity's JSON parser and coroutine-based `StationApiClient.RequestHistory(minutes)`.
 
 ```javascript
-// [REPLACE WITH YOUR EXACT NODE-RED FUNCTION NODE CODE FROM G3-86]
-const minutes = parseInt(msg.req.query.minutes, 10) || 30;
+// 1. Read and sanitize ?minutes= from the URL query string
+const raw = msg.req && msg.req.query ? msg.req.query.minutes : null;
+let minutes = parseInt(raw, 10);
+
+if (isNaN(minutes) || minutes <= 0) {
+    minutes = 30; // Safe fallback for missing, zero, or invalid input
+} else if (minutes > 240) {
+    minutes = 240; // Cap at StationConfig's max window
+}
+
+// Preserve the validated window so the final formatter can include it in the JSON
+msg.historyMinutes = minutes;
+
+// 2. Dynamically scale the aggregation window to keep ~60 points max for Quest performance
+// e.g., 10 min -> 10s buckets | 30 min -> 30s buckets | 60 min -> 60s buckets
+const windowSec = Math.max(10, Math.round((minutes * 60) / 60));
+
+// 3. Build the Flux query (replace bucket and measurement names if different)
+const bucket = "xr_g3_b";
+const measurement = "sif400_plc";
 
 msg.query = `
-from(bucket: "sif405")
+from(bucket: "${bucket}")
   |> range(start: -${minutes}m)
-  |> filter(fn: (r) => r._measurement == "station_telemetry")
+  |> filter(fn: (r) => r._measurement == "${measurement}")
+  |> filter(fn: (r) =>
+    r._field == "MESINV_SIF405_usiFeeder1Cap" or
+    r._field == "MESINV_SIF405_usiFeeder2Cap" or
+    r._field == "MESPAOEE_uiGoodUnits" or
+    r._field == "MESPAOEE_uiTotalUnits" or
+    r._field == "MES_bAlarm" or
+    r._field == "MES_bBusy" or
+    r._field == "MESPAOEE_udiIdleTime" or
+    r._field == "MESPAEA_rVoltage"
+  )
+  |> aggregateWindow(every: ${windowSec}s, fn: last, createEmpty: false)
+  |> yield(name: "last")
 `;
+
 return msg;
 ```
 
@@ -126,9 +157,12 @@ Before committing to a parameterized Node-RED endpoint, I evaluated three approa
 ### Evidence & Cross-Layer Impact
 Because the API contract was cleanly decoupled, all three teammates worked in parallel during Sprint 3: I built the dynamic Flux endpoint (`G3-86`), Fernando wired the Unity coroutine client and trend chart (`G3-87`, `G3-92`), and Elyas designed the AR dashboard panels (`G3-85`, `G3-88`).
 
-<!-- [INSERT IMAGE: Side-by-side or stacked screenshots of (a) the Node-RED /history flow + Flux function node, (b) sample JSON output, and (c) the resulting 5/15/30-min trend chart in the Meta Quest] -->
-![Technical Deep Dive Evidence](assets/images/deep-dive-history-endpoint.png)
-*Figure 5: Parameterized `/history?minutes=X` flow, sample JSON response, and rendered trend chart in Unity.*
+
+![Technical Deep Dive Evidence1](assets/images/deep-dive-history-endpoint1.png)  
+*Figure 5a: Parameterized `/history?minutes=X` request and sample JSON response.*
+
+![Technical Deep Dive Evidence2](assets/images/deep-dive-history-endpoint2.png)  
+*Figure 5b: Rendered history in Unity.*
 
 ---
 
