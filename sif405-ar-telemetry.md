@@ -169,38 +169,40 @@ Because the API contract was cleanly decoupled, all three teammates worked in pa
 ## 3. Self-Assessment & Sprint 4 Plan
 
 ### What Went Well & Why
-* **Full-stack onboarding paid off later:** Having every team member set up the entire pipeline individually in Sprint 1 gave us a shared vocabulary across OPC UA, Node-RED, InfluxDB, and Unity. That shared foundation is why we could split by layer in Sprint 3 and still integrate smoothly—and jump across layers when needed.
-* **Real data early:** Getting live PLC and SMC API data flowing in Sprint 2 meant Sprint 3 visualizations were designed against real station behavior rather than static mocks.
+* **Full-stack onboarding paid off later:** Having every team member set up the entire pipeline individually in Sprint 1 gave us a shared vocabulary across OPC UA, Node-RED, InfluxDB, and Unity. That foundation allowed us to split by layer in Sprint 3 and integrate the `/history` endpoint, Unity client, and UI panel in parallel.
+* **Real data early:** Getting live PLC and SMC API telemetry flowing into InfluxDB in Sprint 2 meant Sprint 3 visualizations were built against real station behavior rather than static mocks.
 
 ### What Was Difficult & Why
-* **Multi-laptop integration overhead:** Sharing Node-RED flows and Unity scenes across three machines cost more time than anticipated. Endpoint names drifted when merging flows, InfluxDB tokens did not survive export/import, and copied Unity folders carried lock files into Git.
-* **Balancing stability with stretch goals:** Taking on both the `/history` backend and stretch-goal coordination (QR anchoring) meant QR code implementation finished right at the end of Sprint 3, leaving physical lab calibration for Sprint 4.
+* **Multi-laptop integration and APK build fragility:** Sharing Node-RED flows and Unity scenes across three laptops cost more time than expected: endpoint names drifted across exports, InfluxDB tokens did not persist on import, and Unity lock files complicated Git collaboration. This came to a head before the Sprint 3 demo: an APK build error on my machine prevented me from testing QR anchoring on the headset, forcing us to fall back to deploying directly over USB from other team member's laptop.
+* **Cross-layer code comprehension with AI-assisted development:** During the Sprint 3 review, the teacher asked how the Unity code behind the history charts works under the hood after we confirmed we had used AI assistance. Neither my teammates nor I could explain it in detail. Dividing work by layer without reviewing each other's AI-assisted code created a clear technical blind spot.
 
-### Concrete Plan for Sprint 4 (Drawing on Sprint Reviews & Retrospectives)
-Our Sprint 4 plan directly addresses both the **teacher's review feedback** and the **integration bottlenecks** we uncovered in Sprints 1–3:
+### Concrete Plan for Sprint 4 (Drawing on Sprint 1–3 Review Feedback & Retrospectives)
+Our Sprint 4 plan directly addresses the feedback from all three sprint reviews alongside the technical gaps identified in our retrospectives:
 
-1. **Incorporate Sprint 1 Review Feedback — KPI Gauges & Visualizations:**
-   * *Feedback received:* In Sprint 1, the teacher praised the end-to-end thin slice and suggested adding dedicated gauges and richer KPI visualizations.
-   * *Sprint 4 Action:* Enhance the AR dashboard visuals with clear KPI gauges alongside the existing feeder bars and trend charts during our final polish pass.
-2. **Incorporate Sprint 2 Review Feedback — Integrate Project 1 Tutorials:**
-   * *Feedback received:* In Sprint 2, the teacher commended the live pipeline and recommended integrating relevant tutorial components from Project 1 into this application.
-   * *Sprint 4 Action:* Review our Project 1 tutorial assets and integrate them into the station's operator assistance/refill workflow before final delivery.
-3. **Incorporate Sprint 3 Review Feedback *(Pending — Review Meeting: 7 Dec 2026)*:**
-   * *Sprint 4 Action:* Log the Sprint 3 review feedback directly into the Sprint 4 backlog and document how we addressed it in IPP 2.
-4. **Eliminate Integration Friction & Harden the Data Pipeline (`G3-93`, `G3-99`–`G3-102`):**
-   * Maintain **one canonical exported Node-RED flow** with locked endpoint names and a concise setup README (token/IP instructions) in GitHub.
-   * Verify continuous recording of all 7 SIF-405 fields (`Feeder1Cap`, `Feeder2Cap`, `GoodUnits`, `TotalUnits`, `bAlarm`, `bBusy`, `IdleTime`) and add defensive handling for edge cases (empty buckets, missing/invalid `minutes` parameters) so Node-RED never crashes.
-5. **Physical Lab Validation, Resilience & External Usability Test (`G3-95`, `G3-96`, `G3-97`):**
-   * Run the first physical lab test of `Sif405QrAnchor.cs` on the SIF-405 station to tune `localOffset` and `localRotation` (`G3-108`, `G3-109`).
-   * Verify non-blocking server disconnect/reconnect recovery using `/debug/offline` and `/debug/online` (`G3-104`–`G3-107`).
-   * Conduct a structured 10-minute usability test with at least one tester outside our group using real recorded InfluxDB history (`G3-112`–`G3-115`).
+1. **Cross-Layer Code Walkthroughs ("Under the Hood" Ownership — Sprint 3 Review Feedback):**
+   * *Feedback received:* The teacher emphasized that we must understand how our code works under the hood, especially when using AI assistance, rather than treating AI-created scripts as black boxes.
+   * *Sprint 4 Action:* Hold a team code-review session at the start of Sprint 4 to walk through every core component; specifically the Unity history chart rendering and `StationApiClient` C# code, so every member can explain the full pipeline end-to-end.
+2. **Integrate Operator Refill Instructions from Project 1 (Sprint 2 & Sprint 3 Review Feedback):**
+   * *Feedback received:* Reiterated in both Sprint 2 and Sprint 3 reviews, incorporating Project 1's tutorial approach (for example, step-by-step lid refill instructions when a feeder runs empty) will make the AR overlay much more actionable.
+   * *Sprint 4 Action:* Build and wire clear, step-by-step lid refill instructions into the alarm/empty-feeder workflow before final delivery.
+3. **Fix Local APK Builds & Physically Validate QR Anchoring (`G3-96`, `G3-108`–`G3-109` — Sprint 3 Review Feedback):**
+   * *Feedback / Demo finding:* Local APK build failures blocked QR anchoring validation during the Sprint 3 review and forced a USB-tethered fallback from a single laptop.
+   * *Sprint 4 Action:* Troubleshoot and document the Unity Android APK build configuration so any team member can deploy standalone builds, then physically test and calibrate `Sif405QrAnchor.cs` (`localOffset` and `localRotation`) on the SIF-405 station.
+4. **Add KPI Gauges & Visual Polish (Sprint 1 Review Feedback):**
+   * *Feedback received:* In Sprint 1, the teacher suggested incorporating dedicated gauges and clearer KPI visualizations.
+   * *Sprint 4 Action:* Refine the XR dashboard with KPI gauges alongside the feeder level bars and trend charts during our final UI pass.
+5. **Eliminate Integration Friction & Harden the Data Pipeline (`G3-93`, `G3-99`–`G3-102`):**
+   * Maintain **one canonical exported Node-RED flow** with fixed endpoint names and a concise setup README (token and IP configuration) in GitHub.
+   * Verify continuous InfluxDB recording of all 7 SIF-405 fields (`Feeder1Cap`, `Feeder2Cap`, `GoodUnits`, `TotalUnits`, `bAlarm`, `bBusy`, `IdleTime`) and test edge cases (empty buckets, missing/invalid `minutes` parameters).
+6. **External Usability Testing & Connection Resilience (`G3-95`, `G3-97`, `G3-112`–`G3-115` — Sprint 3 Review Reminder):**
+   * Conduct a structured usability test with at least one tester outside our group using real recorded InfluxDB history, and validate non-blocking disconnect/reconnect recovery using `/debug/offline` and `/debug/online`.
 
 ---
 
 ## 4. Roadmap — Coming in IPP 2
 
 Because this portfolio documents an ongoing project, the following sections will be added in **IPP 2**:
-* **Sprint 3 Review Feedback & Sprint 4 Contribution Log:** Full traceability of Sprint 4 deliverables, KPI gauges, Project 1 tutorial integration, and physical QR anchoring calibration.
-* **Usability Testing Insights:** Findings from external user testing at the SIF-405 station and resulting UX refinements.
-* **Peer Review Feedback & Response:** Concrete improvements made to this portfolio based on peer reviews received between 7–14 Dec.
-* **Final Demo Video & Reflection:** Complete end-to-end showcase of the finished SIF-405 Augmented Reality telemetry dashboard.
+* **Sprint 4 Contribution Log:** Full traceability of Sprint 4 deliverables, including the cross-layer code review, Project 1 refill instructions, KPI gauges, and physical QR anchoring calibration.
+* **Usability Testing Insights:** Findings from external user testing at the SIF-405 station and the resulting UX refinements.
+* **Peer Review Feedback & Response:** Concrete improvements made to this portfolio based on peer reviews received.
+* **Final Demo Video & Reflection:** Complete end-to-end showcase of the finished SIF-405 AR monitoring application.
