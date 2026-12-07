@@ -7,7 +7,7 @@ nav-menu: false
 show_tile: false
 ---
 
-> **Project Status:** **In Progress** — Documenting **Sprints 1–3** (Individual Project Portfolio 1). Sprint 4 delivery, physical lab validation, usability testing, and peer-feedback responses will extend this page for **IPP 2** submission.
+> **Project Status:** **In Progress** · Documenting **Sprints 1–3** (Individual Project Portfolio 1). Sprint 4 delivery, physical lab validation, usability testing, and peer-feedback responses will extend this page for **IPP 2** submission.
 
 ## Project Overview
 
@@ -31,7 +31,7 @@ In collaboration with a three-person Scrum team (Elyas Torgul, Fernando Brenes, 
 ### Role Evolution Across Sprints
 My role evolved intentionally alongside the project's maturity:
 * **Sprint 1 (Foundation & Scrum Master):** Focused on project infrastructure, Agile setup in Jira, local full-stack environment configuration, and local network/firewall accessibility.
-* **Sprint 2 (Core Data Pipeline & Integration):** Shifted into backend data engineering—routing live PLC telemetry through Node-RED into InfluxDB and bridging the data layer to Unity.
+* **Sprint 2 (Core Data Pipeline & Integration):** Shifted into backend data engineering, routing live PLC telemetry through Node-RED into InfluxDB and bridging the data layer to Unity.
 * **Sprint 3 (Dynamic API Architecture & Stretch-Goal Lead):** Designed the parameterized historical query API connecting InfluxDB to the Quest trend chart, and led the team's stretch-goal work (selectable time windows and QR spatial anchoring).
 
 ---
