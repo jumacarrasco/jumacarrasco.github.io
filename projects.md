@@ -2,7 +2,7 @@
 title: Projects
 layout: landing
 description: 'Selected work in Industrial Analytics, Augmented Reality, and Data Engineering'
-image: assets/images/projects-banner.jpg
+image: assets/images/projects-banner.webp
 nav-menu: true
 ---
 
@@ -15,7 +15,7 @@ nav-menu: true
 		<header class="major">
 			<h2>Featured Projects</h2>
 		</header>
-		<p>A growing collection of applied engineering and analytics projects—from real-time Augmented Reality industrial monitoring to data warehousing and operational optimization.</p>
+		<p>A growing collection of applied engineering and analytics projects, from real-time Augmented Reality industrial monitoring to data warehousing and operational optimization.</p>
 	</div>
 </section>
 
@@ -23,7 +23,7 @@ nav-menu: true
 <section id="two" class="spotlights">
 	<section>
 		<a href="sif405-ar-telemetry.html" class="image">
-			<img src="assets/images/xr-thumbnail.jpg" alt="Live Industrial Telemetry in Augmented Reality (SIF-405)" data-position="center center" />
+			<img src="assets/images/xr-banner.png" alt="Live Industrial Telemetry in Augmented Reality (SIF-405)" data-position="center center" />
 		</a>
 		<div class="content">
 			<div class="inner">
@@ -41,14 +41,14 @@ nav-menu: true
 
  <section>
 		<a href="#" class="image">
-			<img src="assets/images/coming-soon.jpg" alt="Upcoming Projects" data-position="top center" />
+			<img src="assets/images/coming-soon.webp" alt="Upcoming Projects" data-position="top center" />
 		</a>
 		<div class="content">
 			<div class="inner">
 				<header class="major">
 					<h3>More Projects Coming Soon</h3>
 				</header>
-				<p>Upcoming case studies covering Power BI enterprise dashboards, data warehouse architecture, and discrete-event production simulation.</p>
+				<p>Upcoming case studies covering Power BI enterprise dashboards, data warehouse architecture, discrete-event production simulation and more!.</p>
 			</div>
 		</div>
 	</section>
