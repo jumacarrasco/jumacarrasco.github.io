@@ -11,7 +11,7 @@ show_tile: false
 
 ## Project Overview
 
-In collaboration with a three-person Scrum team (Elyas Torgul, Fernando Brenes, and Juan Manuel Carrasco Arandia), we are building an **Augmented Reality (AR) live telemetry dashboard** for the **SIF-405 industrial capping station** as part of the MIA (Máster's in Industrial Analytics) Program's course "Industrial Project with Extended Reality" at Uppsala University. The system extracts real-time machine variables (such as station status, lid feeder inventory, and production counts) from the station's PLC (via OPC UA) and SMC API, orchestrates and stores time-series telemetry in **InfluxDB v2** using **Node-RED**, and overlays live and historical JSON data onto a standalone **Meta Quest** application built in **Unity**.
+In collaboration with a three-person Scrum team (Elyas Torgul, Fernando Brenes, and Juan Manuel Carrasco Arandia), we are building an **Augmented Reality (AR) live telemetry dashboard** for the **SIF-405 industrial capping station** as part of the MIA (Master's in Industrial Analytics) Program's course "Industrial Project with Extended Reality" at Uppsala University. The system extracts real-time machine variables (such as station status, lid feeder inventory, and production counts) from the station's PLC (via OPC UA) and SMC API, orchestrates and stores time-series telemetry in **InfluxDB v2** using **Node-RED**, and overlays live and historical JSON data onto a standalone **Meta Quest** application built in **Unity**.
 
 | Attribute | Details |
 | :--- | :--- |
