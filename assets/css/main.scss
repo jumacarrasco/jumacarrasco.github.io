@@ -106,3 +106,41 @@ pre code {
 .highlight .nx, .highlight .nv { color: #e5c07b; } /* Variables */
 .highlight .nb, .highlight .nf { color: #61afef; } /* Functions / Built-ins */
 .highlight .o, .highlight .p { color: #abb2bf; } /* Operators / Punctuation */
+
+/* Fix PDF printing: prevent fixed header from overlapping text, wrap code, hide contact form */
+@media print {
+  #header {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  #header nav,
+  #menu,
+  #contact,
+  #footer {
+    display: none !important;
+  }
+
+  #wrapper {
+    padding-top: 0 !important;
+  }
+
+  pre,
+  pre code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: visible !important;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  img,
+  table,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
