@@ -1,12 +1,12 @@
 ---
 layout: post
-title: 'Live Industrial Telemetry in Augmented Reality (SIF-405)'
+title: 'Live Industrial Telemetry in AR (SIF-405)'
 description: 'Individual Project Portfolio 1 (Sprints 1–3) — Ongoing Industrial AR Project'
 image: assets/images/xr-banner.jpg
 nav-menu: true
 ---
 
-> **Project Status:** **In Progress** — Documenting **Sprints 1–3** (Individual Project Portfolio 1). Sprint 4 delivery, physical lab validation, usability testing, and peer-feedback responses will extend this page in **IPP 2**.
+> **Project Status:** **In Progress** — Documenting **Sprints 1–3** (Individual Project Portfolio 1). Sprint 4 delivery, physical lab validation, usability testing, and peer-feedback responses will extend this page for **IPP 2** submission.
 
 ## Project Overview
 
@@ -50,7 +50,7 @@ My role evolved intentionally alongside the project's maturity:
 *Figure 2a: Sprint 1 Jira structure.*
 
 ![Sprint 1 Evidence2](assets/images/sprint1-evidence2.png)  
-*Figure 2b: Verified local/network toolchain setup (`G3-51`, `G3-29`, `G3-37`).*
+*Figure 2b: Working starter project with mock data.*
 
 ---
 
