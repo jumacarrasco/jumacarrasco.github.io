@@ -11,7 +11,7 @@ show_tile: false
 
 ## Project Overview
 
-In collaboration with a three-person Scrum team (Elyas Torgul, Fernando Brenes, and Juan Manuel Carrasco Arandia), we are building an **Augmented Reality (AR) live telemetry dashboard** for the **SIF-405 industrial capping station**. The system extracts real-time machine variables—such as station status, lid feeder inventory, and production counts—from the station's PLC (via OPC UA) and SMC API, orchestrates and stores time-series telemetry in **InfluxDB v2** using **Node-RED**, and overlays live and historical JSON data onto a standalone **Meta Quest** application built in **Unity**.
+In collaboration with a three-person Scrum team (Elyas Torgul, Fernando Brenes, and Juan Manuel Carrasco Arandia), we are building an **Augmented Reality (AR) live telemetry dashboard** for the **SIF-405 industrial capping station** as part of the MIA (Máster's in Industrial Analytics) Program's course "Industrial Project with Extended Reality" at Uppsala University. The system extracts real-time machine variables (such as station status, lid feeder inventory, and production counts) from the station's PLC (via OPC UA) and SMC API, orchestrates and stores time-series telemetry in **InfluxDB v2** using **Node-RED**, and overlays live and historical JSON data onto a standalone **Meta Quest** application built in **Unity**.
 
 | Attribute | Details |
 | :--- | :--- |
@@ -174,7 +174,7 @@ Because the API contract was cleanly decoupled, all three teammates worked in pa
 * **Real data early:** Getting live PLC and SMC API telemetry flowing into InfluxDB in Sprint 2 meant Sprint 3 visualizations were built against real station behavior rather than static mocks.
 
 ### What Was Difficult & Why
-* **Multi-laptop integration and APK build fragility:** Sharing Node-RED flows and Unity scenes across three laptops cost more time than expected: endpoint names drifted across exports, InfluxDB tokens did not persist on import, and Unity lock files complicated Git collaboration. This came to a head before the Sprint 3 demo: an APK build error on my machine prevented me from testing QR anchoring on the headset, forcing us to fall back to deploying directly over USB from other team member's laptop.
+* **Multi-laptop integration and APK build fragility:** Sharing Node-RED flows and Unity scenes across three laptops cost more time than expected (endpoint names drifted across exports, InfluxDB tokens did not persist on import) and Unity lock files complicated Git collaboration. This came to a head before the Sprint 3 demo: an APK build error on my machine prevented me from testing QR anchoring on the headset, forcing us to fall back to deploying directly over USB from other team member's laptop.
 * **Cross-layer code comprehension with AI-assisted development:** During the Sprint 3 review, the teacher asked how the Unity code behind the history charts works under the hood after we confirmed we had used AI assistance. Neither my teammates nor I could explain it in detail. Dividing work by layer without reviewing each other's AI-assisted code created a clear technical blind spot.
 
 ### Concrete Plan for Sprint 4 (Drawing on Sprint 1–3 Review Feedback & Retrospectives)
