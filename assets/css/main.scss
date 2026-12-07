@@ -78,3 +78,31 @@
 	@import 'layout/footer';
 	@import 'layout/wrapper';
 	@import 'layout/menu';
+
+/* Compact code blocks + Rouge syntax highlighting */
+pre {
+  background: #1b1f33;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  font-size: 0.85em;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Syntax colors (VS Code / One Dark style) */
+.highlight .c, .highlight .c1, .highlight .cm { color: #7f848e; font-style: italic; } /* Comments */
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: #c678dd; } /* Keywords */
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb { color: #98c379; } /* Strings */
+.highlight .mi, .highlight .mf, .highlight .mh, .highlight .m { color: #d19a66; } /* Numbers */
+.highlight .nx, .highlight .nv { color: #e5c07b; } /* Variables */
+.highlight .nb, .highlight .nf { color: #61afef; } /* Functions / Built-ins */
+.highlight .o, .highlight .p { color: #abb2bf; } /* Operators / Punctuation */
